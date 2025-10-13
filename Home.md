@@ -15,3 +15,5 @@ For this project, we aim to build a community event planner with an admin in con
 | amuku    | AaryanMk7|
 | smakkar  | Shivanshi0705|
 
+# Meeting Notes
+
