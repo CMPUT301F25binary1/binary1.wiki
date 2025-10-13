@@ -16,4 +16,5 @@ For this project, we aim to build a community event planner with an admin in con
 | smakkar  | Shivanshi0705|
 
 # Meeting Notes
+* [Meeting 1 Notes](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Meeting-1-Notes-(October-13))
 
