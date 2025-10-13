@@ -4,7 +4,7 @@ Welcome to the CMPUT301F25binary1 wiki!
 
 For this project, we aim to build a community event planner with an admin in control of all events, an organizer responsible for the events they create, and participants who enroll on the waitlist for an event. 
 
-#Members#
+# Members
 | CCID     | Github Username|
 | -------- | ------- |
 | togedeng | TaiwoOged|
