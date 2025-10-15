@@ -61,4 +61,41 @@
 | Load event information from Firebase| Event Repository|
 | Filter and sort events based on search options| WaitingList|
 
+## Waiting List and Lottery
+
+### WaitingList
+| Responsibilities | Collaborators |
+|------------------|---------------|
+|Keep track of all entrants who have joined on event's waiting list| Event|
+|Add or remove entrants when they join or leave|User|
+|Allow only maximum entrants|GeoService|
+||EventRepository|
+
+### LotteryEngine
+| Responsibilities | Collaborators |
+|------------------|---------------|
+|Randomly select a specific number of entrants from the waiting list|WaitingList|
+|Create invitations for those selected entrants| Invitation|
+|Save a record of the random draw to be fair|NotificationService|
+
+### Invitation
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Represent an invitation sent to a selected entrant| Event|
+| Track if an entrant accepted, cancelled or let the invitation expire|User|
+| Move accepted entrants to the official attendee list|NotifcationService|
+
+### LotteryDrawActivity
+| Responsibilities | Collaborators |
+|------------------|---------------|
+|Let the organizers start the draw for an event| LoterryController|
+|Shows a list of the selected entrants||
+|Allow the organizers to redraw if needed||
+
+## QR Codes, Posters and Location
+
+###QRScannerActivity
+| Responsibilities | Collaborators |
+|------------------|---------------|
+
 
