@@ -34,4 +34,31 @@
 | Gives access to event details for display in the EventDetailActivity| ImageStorage
 | Interacts with the WaitingList, LotteryEngine, and EventRepository to manage entrants, invitations, and database updates| QRCodeService| 
 
-###RegistrationWindow
+### RegistrationWindow
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Open and close registration| Event|
+| Check if the registration is currently open||
+| Validate that the registration date makes sense before saving||
+
+
+### EventListActivity
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Display a list of all available events| EventController|
+| Allow users to click on an event to see if its full details||
+
+### EventDetailActivity
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Show the full details of a single event| EventController|
+| Let users join or leave the waiting list for an event|WaitingListController|
+|Display how many people are on the wait list|QRScannerActivity|
+
+### EventController
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Load event information from Firebase| Event Repository|
+| Filter and sort events based on search options| WaitingList|
+
+
