@@ -20,4 +20,5 @@ For this project, we aim to build a community event planner with an admin respon
 
 # Deliverables for Project Parts
 ## Project Part 2
+* [CRC Cards](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Part-2:-CRC-Cards)
 
