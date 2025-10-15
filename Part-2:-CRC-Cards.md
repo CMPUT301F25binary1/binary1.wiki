@@ -1,6 +1,6 @@
 ## Profile 
 
-###User(Model)
+### User
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
@@ -19,7 +19,6 @@
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Load and save User, validate the edits made by the user if they update anything in their accounts.|  |
+| Load and save User, validate the edits made by the user if they update anything in their accounts.| NotificationService|
 | Apply the notification preferences|User |
-| | Notification Service|
 
