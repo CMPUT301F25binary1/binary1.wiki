@@ -114,15 +114,15 @@
 |Let organizers update posters| AdminManagementService|
 |Let admin remove pictures if inappropriate||
 
-###GeoService 
+### GeoService 
 | Responsibilities | Collaborators |
 |------------------|---------------|
 |Record the location from which a user joins the waiting list|Waitinglist|
 |Check whether an entrant meets the event’s location rules|Event|
 
-##Organizer
+## Organizer
 
-###OrganizerDashboard
+### OrganizerDashboard
 | Responsibilities | Collaborators |
 |------------------|---------------|
 |Shows a list of events created by the organizer| EventController|
