@@ -5,7 +5,7 @@
 | Responsibilities | Collaborators |
 |------------------|---------------|
 | Store deviceId, name, email, phone number, roles and notification preferences|UserRepository |
-| Update/delete profile|Profile Activity|
+| Update/delete profile||
 
 ### ProfileActivity
 
