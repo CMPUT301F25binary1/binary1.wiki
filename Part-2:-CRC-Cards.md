@@ -1,17 +1,25 @@
-## Ingredient
+## Profile 
 
-### IngredientActivity
-
-| Responsibilities | Collaborators |
-|------------------|---------------|
-| Displays the values stored in Ingredients gotten from IngredientList (via IngredientStorageController) | IngredientStorageController |
-| Allows user to edit this ingredient | IngredientEditActivity |
-| Updates ingredient data after edits | Ingredient |
-
-### IngredientEditActivity
+###User(Model)
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Displays ingredient data for editing | Ingredient |
-| Validates and saves edits | IngredientStorageController |
-| Sends updated values back to IngredientActivity | IngredientActivity |
+| Store deviceId, name, email, phone number, roles and notification preferences|UserRepository |
+| Update/delete profile|expose role checks|
+
+### ProfileActivity
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Display and edit profile fields, delete account and toggle the notification preferences|User  |
+| | UserController|
+
+
+### UserController
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Load and save User, validate the edits made by the user if they update anything in their accounts.|  |
+| Apply the notification preferences|User |
+| | Notification Service|
+
