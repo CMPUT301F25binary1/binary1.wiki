@@ -260,6 +260,18 @@
 | Integrate sampling parameters (number of samples, replacement count). | 
 | Route results to entrant lists. |
 
+### FinalEntrantsList
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Display the final list of accepted entrants after sampling or updates. | ViewChosenEntrants |
+| Allow downloading or exporting the final list. | DownloadNotificationPopup |
+| Provide confirmation of completion to organizer. |
+
+### DownloadNotificationPopup 
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
 
 ## Notification and Exports
 
