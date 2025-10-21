@@ -168,15 +168,19 @@
 | Provide navigation to “Create New Event”, “Current Events”, and “Lottery”.| CurrentEvents |
 | Central hub for managing organizer actions. | SamplingAndReplacement |
 
-### EventEditorActivity
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Responsibilities | Collaborators
+-- | --
+Capture event details such as name, description, time, and registration dates. | OrganizerDashboard
+Enable or disable participant replacement options. | SetLimitPopup
+Trigger event creation and validation. | CurrentEvents
+Open the “Set Limit” pop-up if participant limit is specified. |  
 
-| Responsibilities | Collaborators |
-|------------------|---------------|
-| Let organizers create a new event or edit an existing event | EventController |
-| Set registration dates, capacity, price, and location rules | RegistrationWindow, GeoService |
-| Upload event posters and generate QR codes | ImageStorage, QRCodeService |
-| Change event lifecycle states (draft/published/cancelled) | EventController |
-|
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 ### NotificationController
 
