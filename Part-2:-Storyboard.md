@@ -5,7 +5,7 @@
 ## Organizer
 
 ## Admin
-[![alt](url)](file:///C:/Users/dexte/Downloads/Material%203%20Design%20Kit%20(Community).svg)
+![Admin Screen Descriptions](https://github.com/user-attachments/assets/d49e615f-17cd-4db2-b155-a6ea3535bda2)
 
 # Story Board Use Case Flows
 
