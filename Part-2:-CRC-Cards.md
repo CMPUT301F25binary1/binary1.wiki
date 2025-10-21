@@ -211,6 +211,29 @@
 | | ViewWaitingEntrants |
 | | FinalEntrants|
 
+### ViewChosenEntrants
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Show list of selected entrants for the event. | NotificationPopup |
+| Allow organizer to send notifications to chosen entrants. |
+| Route to “Notification Pop-up” for confirmation. |
+
+### NotificationPopup
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Display confirmation dialog for sending notifications. | ViewchosenEntrants |
+| Send out success/failure messages based on organizer’s confirmation. | ViewwaitingEntrants |
+| Trigger backend notification logic. |
+
+### ViewwaitingEntrants
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Display entrants currently on the waiting list. | ViewMapPopup |
+| Allow viewing map pop-up to locate entrants. | NotificationPopup |
+| Allow sending notifications to entrants promoted from waiting list. |  |
 
 ## Notification and Exports
 
