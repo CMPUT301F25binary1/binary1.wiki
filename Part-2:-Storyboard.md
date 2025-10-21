@@ -1,6 +1,6 @@
 # Story Board Screen Descriptions
 
-## Users
+## Entrants
 
 ## Organizer
 
