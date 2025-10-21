@@ -235,6 +235,23 @@
 | Allow viewing map pop-up to locate entrants. | NotificationPopup |
 | Allow sending notifications to entrants promoted from waiting list. |  
 
+### ViewMapPopup
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Show entrants’ locations visually on a map.| ViewWaitingEntrants |
+| Help organizer understand spatial distribution of participants.|
+| Provide navigation back to the waiting list.|
+
+### ViewCancelledEntrants
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Display list of entrants who cancelled or were removed. | SamplingandReplacement |
+| Allow replacements to be drawn from replacement pool. | ViewWaitingEntrants |
+| Update the waiting or final lists accordingly. |
+
+
 ## Notification and Exports
 
 ### NotificationService
