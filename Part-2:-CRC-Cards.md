@@ -201,6 +201,17 @@
 | Enable toggling of replacement and population limits. | EventRepository |
 | Commit updated event details back to the system. | |
 
+### ViewEventDetails
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Display a summary of a selected event. | CurrentEvents | 
+| Provide links to chosen, cancelled, and waiting entrant lists. | ViewChosenEntrants |
+| Show event QR code and registration information. | ViewCancelledEntrants |
+| | ViewWaitingEntrants |
+| | FinalEntrants|
+
+
 ## Notification and Exports
 
 ### NotificationService
