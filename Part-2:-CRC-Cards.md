@@ -131,7 +131,7 @@
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Scan event QR codes and decode payload securely | QRCodeService |
+| Scanning event QR codes and decode payload securely | QRCodeService |
 | Open the event’s detail page automatically after decode | EventController |
 
 ### QRCodeService
