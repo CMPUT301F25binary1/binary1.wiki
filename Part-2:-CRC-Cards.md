@@ -5,7 +5,7 @@
 | Responsibilities | Collaborators |
 |------------------|---------------|
 | Store deviceId, name, email, phone number, roles and notification preferences | UserRepository |
-| Maintain personal history (joined, selected, confirmed, cancelled) and favorites | History, FavoriteEvents |
+| Maintaining personal history (joined, selected, confirmed, cancelled) and favorites | History, FavoriteEvents |
 | Accept or decline invitations and update status accordingly | Invitation, EventRepository |
 | Update/delete profile and propagate changes to dependent records | UserController |
 | Expose read-only profile data to Activities (Profile, EventDetail, Admin views) | ProfileActivity, EventDetailActivity, AdminConsoleActivity |
