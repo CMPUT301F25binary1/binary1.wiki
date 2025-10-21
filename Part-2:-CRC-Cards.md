@@ -164,8 +164,9 @@
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Show a list of events created by the organizer (active/upcoming/past) | EventController |
-| Allow organizers to edit or delete events, view waiting lists, run lottery, send messages, and export CSV | EventEditorActivity, WaitingListController, LotteryDrawActivity, NotificationController, CSVExporter |
+| Display the organizer’s main interface. | CreateNewEvent |
+| Provide navigation to “Create New Event”, “Current Events”, and “Lottery”.| CurrentEvents |
+| Central hub for managing organizer actions. | SamplingAndReplacement |
 
 ### EventEditorActivity
 
@@ -175,6 +176,7 @@
 | Set registration dates, capacity, price, and location rules | RegistrationWindow, GeoService |
 | Upload event posters and generate QR codes | ImageStorage, QRCodeService |
 | Change event lifecycle states (draft/published/cancelled) | EventController |
+|
 
 ### NotificationController
 
