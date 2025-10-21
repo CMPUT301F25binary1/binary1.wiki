@@ -4,208 +4,257 @@
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Store deviceId, name, email, phone number, roles and notification preferences|UserRepository |
-| Update/delete profile||
+| Store deviceId, name, email, phone number, roles and notification preferences | UserRepository |
+| Maintain personal history (joined, selected, confirmed, cancelled) and favorites | History, FavoriteEvents |
+| Accept or decline invitations and update status accordingly | Invitation, EventRepository |
+| Update/delete profile and propagate changes to dependent records | UserController |
+| Expose read-only profile data to Activities (Profile, EventDetail, Admin views) | ProfileActivity, EventDetailActivity, AdminConsoleActivity |
 
 ### ProfileActivity
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Display and edit profile fields, delete account and toggle the notification preferences|User  |
-| | UserController|
-
+| Display and edit profile fields, delete account, and toggle notification preferences | User |
+| Validate required fields locally before submit and surface inline errors | UserController |
+| Persist edits and refresh UI after save/delete | UserController |
+| Show verification status or role badges if applicable | User |
+| Route to privacy/notification settings screens if needed | UserController |
 
 ### UserController
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Load and save User, validate the edits made by the user if they update anything in their accounts.| NotificationService|
-| Apply the notification preferences|User |
+| Load and save User; validate edits (required fields, formats, uniqueness by email/phone) | User, UserRepository |
+| Apply notification preferences and persist them | NotificationService |
+| Trigger account deletion workflow (soft-delete + cascade cleanups) | AdminManagementService, UserRepository |
+| Supply ProfileActivity with current user data and update callbacks | ProfileActivity |
+| Enforce role-based access for organizer/admin features | UserRepository |
+
 
 ## Events and Discovery
 
 ### Event
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Keeps the event name, description, organizerId, schedule, capacity, price, status and counts| RegistrationWindow|
-| Keeps the track of counts such as numbers on the waiting list, number selected in the lottery, number of confirmed attendees and cancellations| WaitingList|
-| References to the poster image and QR code| Invitation|
-| Open, close and update registration| EventRepository|
-| Gives access to event details for display in the EventDetailActivity| ImageStorage
-| Interacts with the WaitingList, LotteryEngine, and EventRepository to manage entrants, invitations, and database updates| QRCodeService| 
+| Keep event metadata: name, description, organizerId, schedule, capacity, price, status | EventRepository |
+| Track counts: waiting list size, selected, confirmed, cancellations | WaitingList |
+| Reference poster image and QR code; provide URLs/ids for display | ImageStorage, QRCodeService |
+| Provide read-models for list cards and detail pages | EventController |
+| Expose registration state derived from RegistrationWindow and current time | RegistrationWindow |
 
 ### RegistrationWindow
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Open and close registration| Event|
-| Check if the registration is currently open||
-| Validate that the registration date makes sense before saving||
-
+| Open and close registration | Event |
+| Check if registration is currently open | EventController |
+| Validate that the registration date makes sense before saving | EventEditorActivity |
 
 ### EventListActivity
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Display a list of all available events| EventController|
-| Allow users to click on an event to see if its full details||
+| Display a list of all available events with search, filters, and sorting | EventController |
+| Support quick actions (favorite/unfavorite) and state badges | FavoriteEvents, EventController |
+| Navigate to EventDetailActivity | EventController |
 
 ### EventDetailActivity
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Show the full details of a single event| EventController|
-| Let users join or leave the waiting list for an event|WaitingListController|
-|Display how many people are on the wait list|QRScannerActivity|
+| Show the full details of a single event (poster, QR, schedule, counts) | EventController, ImageStorage, QRCodeService |
+| Let users join or leave the waiting list for an event | WaitingListController |
+| Display how many people are on the waiting list and user’s own status | WaitingList |
+| Toggle favorite status and reflect state immediately | FavoriteEvents |
+| Show invitation state (selected/accepted/expired) when applicable | Invitation |
 
 ### EventController
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Load event information from Firebase| Event Repository|
-| Filter and sort events based on search options| WaitingList|
-|| QRScannerActivity|
+| Load event information from Firebase and map to UI view models | EventRepository |
+| Filter and sort events based on search options (date, distance, price, favorites) | GeoService, FavoriteEvents |
+| Enforce visibility rules (cancelled/hidden) before exposing to UI | AdminManagementService |
+| Provide detail data and live updates to EventDetailActivity | EventRepository |
+
 
 ## Waiting List and Lottery
 
 ### WaitingList
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-|Keep track of all entrants who have joined on event's waiting list| Event|
-|Add or remove entrants when they join or leave|User|
-|Allow only maximum entrants|GeoService|
-||EventRepository|
+| Keep track of all entrants who have joined an event’s waiting list | Event |
+| Add or remove entrants when they join or leave; prevent duplicates | User |
+| Enforce maximum entrants and maintain counts (waiting, selected, confirmed) | EventRepository |
+| Provide efficient queries for UI (is user on list? rank? total?) | EventController |
+
+### WaitingListController
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| On join: check registration window, geo rule, capacity, and duplicates before adding | RegistrationWindow, GeoService, WaitingList |
+| On leave: remove entrant and update counts atomically | WaitingList |
+| Organizer actions: view entrants, remove cancellations/no-shows, view map | WaitingList, GeoService |
+| Persist changes and emit signals for UI refresh | EventRepository |
 
 ### LotteryEngine
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-|Randomly select a specific number of entrants from the waiting list|WaitingList|
-|Create invitations for those selected entrants| Invitation|
-|Save a record of the random draw to be fair|NotificationService|
+| Randomly select a specific number of entrants from the waiting list | WaitingList |
+| Create invitations for selected entrants | Invitation |
+| Save a record of the random draw for fairness | AuditLog |
+| Provide rollback or redraw capability if permitted | LotteryDrawActivity |
 
 ### Invitation
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Represent an invitation sent to a selected entrant| Event|
-| Track if an entrant accepted, cancelled or let the invitation expire|User|
-| Move accepted entrants to the official attendee list|NotifcationService|
+| Represent an invitation sent to a selected entrant and track its lifecycle | Event, User |
+| Move accepted entrants to the confirmed attendee list; release slots on decline/expiry | WaitingList, EventRepository |
+| Trigger the appropriate notifications at each state change | NotificationService |
 
 ### LotteryDrawActivity
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-|Let the organizers start the draw for an event| LoterryController|
-|Shows a list of the selected entrants||
-|Allow the organizers to redraw if needed||
+| Let the organizers start the draw and preview selected entrants | LotteryEngine |
+| Show a list of selected entrants and allow redraw if needed | LotteryEngine, AuditLog |
+| Confirm issuance of invitations and trigger notifications | Invitation, NotificationController |
+
 
 ## QR Codes, Posters and Location
 
 ### QRScannerActivity
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Scan event QR codes| QRCodeService|QRCodeService|
-| Open the event's detail page automatically|EventController|
+| Scan event QR codes and decode payload securely | QRCodeService |
+| Open the event’s detail page automatically after decode | EventController |
 
 ### QRCodeService
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Generate a unique QR code| Event|
-| Decode the sanned QR code|QRScannerActivity|
+| Generate a unique QR code for each event | Event |
+| Decode the scanned QR code and validate integrity | QRScannerActivity |
 
 ### ImageStorage
-| Responsibilities | Collaborators |
-|------------------|---------------|
-|Upload and store poster images|Event|
-|Let organizers update posters| AdminManagementService|
-|Let admin remove pictures if inappropriate||
 
-### GeoService 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-|Record the location from which a user joins the waiting list|Waitinglist|
-|Check whether an entrant meets the event’s location rules|Event|
+| Upload and store poster images; provide signed URLs/thumbnails | Event |
+| Let organizers update posters and admins remove inappropriate images | EventEditorActivity, AdminManagementService |
+| Enforce size/type constraints and retention policies | AdminManagementService |
+
+### GeoService
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Record the location from which a user joins the waiting list | WaitingList |
+| Check whether an entrant meets the event’s location rules | Event |
+| Provide map markers/tiles for organizer view | WaitingListController |
+
 
 ## Organizer
 
 ### OrganizerDashboard
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-|Shows a list of events created by the organizer| EventController|
-|Allow organizers to edit or delete events|WaitingListController|
-|Let organizers view waiting list details and maps and send messages to the entrants|NotificationController|
+| Show a list of events created by the organizer (active/upcoming/past) | EventController |
+| Allow organizers to edit or delete events, view waiting lists, run lottery, send messages, and export CSV | EventEditorActivity, WaitingListController, LotteryDrawActivity, NotificationController, CSVExporter |
 
 ### EventEditorActivity
-| Responsibilities | Collaborators |
-|------------------|---------------|
-|Let organizers create a new event or edit an existing event| EventController|
-|Set registration dates, capacity and location settings|ImageStorage|
-|Upload event posters and generate QR codes| NotificationController|
 
-### WaitingListController
 | Responsibilities | Collaborators |
 |------------------|---------------|
-|Show all entrants who joined an event's waiting list| WaitingList|
-|Remove entrants who cancelled| GeoService|
-|Display entrant location|
+| Let organizers create a new event or edit an existing event | EventController |
+| Set registration dates, capacity, price, and location rules | RegistrationWindow, GeoService |
+| Upload event posters and generate QR codes | ImageStorage, QRCodeService |
+| Change event lifecycle states (draft/published/cancelled) | EventController |
 
 ### NotificationController
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-|Send notifications to entrants|NotificationService|
-|Choose to send notifications to all or just a few selected individuals based on the need|Event|
+| Send notifications to entrants (all or selected individuals) | NotificationService |
+| Choose targeting logic (waiting, selected, confirmed) | Event, WaitingList |
+| Preview messages before send and review recent sends | AuditLog |
+
 
 ## Notification and Exports
 
 ### NotificationService
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-|Send messages when entrants are selected or not selected for an event|Event|
-|Consider all users preference for notifications|Invitation|
-|Keep a record of all notifications that were sent|AuditLog|
-||User|
+| Send messages when entrants are selected/not selected, invited, confirmed, or when events update | Event |
+| Consider all users’ preferences for notifications | User |
+| Keep a record of all notifications sent | AuditLog |
+| De-duplicate sends and provide rate limiting | NotificationController |
 
 ### CSVExporter
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Export the final attendee list for an event in CSV format| Event|
-| Include all relevant details of the event| EventRepository|
+| Export the final attendee list for an event in CSV format | Event |
+| Include all relevant details of the event and confirmed entrants | EventRepository |
+| Provide a shareable file link for organizers | OrganizerDashboard |
+
 
 ## Admin Management
 
 ### AdminConsoleActivity
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Display all events, users and images for review|AdminManagementService|
-| Allow the admin to remove inappropriate or outdated images||
-| Show logs of notifications and organizer actions||
+| Display all events, users, and images for review | AdminManagementService |
+| Allow the admin to remove inappropriate or outdated images | AdminManagementService |
+| Show logs of notifications, lottery draws, deletions, and edits | AuditLog |
 
 ### AdminManagementService
-| Responsibilities | Collaborators |
-|------------------|---------------|
-| Delete unnecessary events, profiles and images| EventRepository|
-| Manage reports of policy violations by organizers| UserRepository|
-| Review logs of notifications and lottery draws for fairness|ImageStorage|
-||AuditLog|
 
-### AuditLog 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Keep a record of all important actions such as draws, notifications, deletions etc.|NotificationService| 
-| Allow the admin to review or search these records|LotteryEngine|
-||AdminManagementService|
+| Delete unnecessary events, profiles, and images; disable abusive users | EventRepository, UserRepository, ImageStorage |
+| Manage reports of policy violations by organizers and entrants | UserRepository, AuditLog |
+| Review logs of notifications and lottery draws for fairness; perform remedial actions | AuditLog, LotteryEngine |
+
+### AuditLog
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Keep a record of all important actions such as draws, notifications, deletions, and profile changes | NotificationService, LotteryEngine, AdminManagementService |
+| Allow the admin to review or search these records | AdminConsoleActivity |
+
 
 ## Firebase and Data Storage
 
 ### EventRepository
+
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Save, update, delete event information in Firebase| Event|
-| Keep records of entrants, waiting lists and invitations|WaitingList|
-| Provide filtered lists of open and upcoming event| Invitation|
+| Save, update, and delete event information in Firebase | Event |
+| Keep records of entrants, waiting lists, invitations, and counts | WaitingList, Invitation |
+| Provide filtered lists of open and upcoming events and by organizer or favorite | EventController |
+| Support atomic updates for selection/accept/decline flows | LotteryEngine, Invitation |
 
 ### UserRepository
-| Responsibilities | Collaborators |
-|------------------|---------------|
-| Store and update user profile, roles and preferences| User|
-| Retrieve user information for logins and notifications| NotificationService|
 
-### FirebaseConnecter
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Connect the app to firebase and storage| UserRepository| 
-| Handle reading and writing of all data| EventRepository|
+| Store and update user profile, roles, and preferences | User |
+| Retrieve user information for logins and notifications; soft-delete accounts | NotificationService |
+| Provide role/permission data for gating organizer/admin screens | OrganizerDashboard, AdminConsoleActivity |
+
+### FirebaseConnector
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Connect the app to Firebase and Storage; initialize SDKs/auth | UserRepository |
+| Handle reading and writing of all data; provide references and offline cache hints | EventRepository |
+| Surface errors, retries, and network state to repositories/services | EventRepository, UserRepository |
+
