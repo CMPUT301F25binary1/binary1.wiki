@@ -9,11 +9,8 @@
 
 ---
 
-# Takeaways
-
-- Document your meeting minutes, along with questions asked and solved.  
-- Keep track of questions to be asked!  
-
-
 # Updates
--
+- For the UI Mockup, the Entrant and Admin Section are done and should be uploaded in the Storyboard Deliverables.
+- A review and finalization of the Organizer Section of the UI Mockup must be done.
+- CRC cards need to be reviewed alongside UI Mockup for consistency.
+
