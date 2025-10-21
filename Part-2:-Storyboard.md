@@ -15,7 +15,7 @@
 ![Material 3 Design Kit (Community)](https://github.com/user-attachments/assets/7cbd4697-8cb4-4918-9954-d5ad6d9d0d73)
 
 ## Organizer
-![Organizer Use Case Flows](https://github.com/user-attachments/assets/ed0e9bbf-f108-4c5d-85f0-479ed865b802)
+![Organizer Use Case Flows](https://github.com/user-attachments/assets/144b678a-2cd1-4b0a-9f34-7aa96625fa9f)
 
 ## Admin
 ![Admin Use Case Flows](https://github.com/user-attachments/assets/e3d53765-e00f-43ec-8680-0a0df7e1eadf)
