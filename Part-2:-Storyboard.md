@@ -1,6 +1,7 @@
 # Story Board Screen Descriptions
 
-## Entrants
+## Entrants / User
+![Entrant Screen Description](https://github.com/user-attachments/assets/8fd47348-7fa8-4356-9f10-69bc471417e7)
 
 ## Organizer
 
@@ -9,7 +10,7 @@
 
 # Story Board Use Case Flows
 
-## Entrants
+## Entrants / User
 <img width="595" height="817" alt="image" src="https://github.com/user-attachments/assets/6f47ba9c-88c7-4b58-8774-e3d70408b877" />
 
 ## Organizer
