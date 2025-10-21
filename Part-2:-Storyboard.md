@@ -15,4 +15,5 @@
 ## Organizer
 
 ## Admin
-<img width="578" height="1478" alt="image" src="https://github.com/user-attachments/assets/85548fce-a0e6-4e24-b4a2-2c496e89a8f2" />
+![Admin Use Case Flows](https://github.com/user-attachments/assets/e3d53765-e00f-43ec-8680-0a0df7e1eadf)
+
