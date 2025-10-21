@@ -251,6 +251,15 @@
 | Allow replacements to be drawn from replacement pool. | ViewWaitingEntrants |
 | Update the waiting or final lists accordingly. |
 
+### SamplingAndReplacement
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Handle participant sampling and replacement logic. | OrganizerDashboard |
+| Display selected participants and replacement pool. | ViewCancelledEntrants |
+| Integrate sampling parameters (number of samples, replacement count). | 
+| Route results to entrant lists. |
+
 
 ## Notification and Exports
 
