@@ -1,7 +1,7 @@
 # Story Board Screen Descriptions
 
 ## Entrants / User
-![Entrant Screen Description](https://github.com/user-attachments/assets/8fd47348-7fa8-4356-9f10-69bc471417e7)
+![Entrant Screen Description](https://github.com/user-attachments/assets/ec7ef7cc-4418-4cae-8580-4e14a3355c97)
 
 ## Organizer
 
