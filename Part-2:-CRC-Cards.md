@@ -175,15 +175,31 @@
 | Capture event details such as name, description, time, and registration dates. | OrganizerDashboard |
 | Enable or disable participant replacement options. | SetLimitPopup|
 | Trigger event creation and validation. | CurrentEvents |
+| Open the "Set limit" pop up if participant limit is specified | |
 
-### NotificationController
+### SetLimitPopup
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Send notifications to entrants (all or selected individuals) | NotificationService |
-| Choose targeting logic (waiting, selected, confirmed) | Event, WaitingList |
-| Preview messages before send and review recent sends | AuditLog |
+| Allow organizer to input or edit the number of entrants allowed in an event. | CreateNewEvent |
+| Validate limit values and save to the event setup. |  |
+| Return updated limit back to the event creation form. |  |
 
+### CurrentEvents
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Display list of ongoing and upcoming events. | OrganizerDashboard |
+| Allow selection of an event for update, viewing details, or entrant management. | UpdateEventDetails |
+| Route to UpdateEventDetails or ViewEventDetails. | ViewEventDetails |
+
+### UpdateEventDetails
+
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Allow editing of existing event data (title, time, location, etc.) | CurrentEvents |
+| Enable toggling of replacement and population limits. | EventRepository |
+| Commit updated event details back to the system. | |
 
 ## Notification and Exports
 
