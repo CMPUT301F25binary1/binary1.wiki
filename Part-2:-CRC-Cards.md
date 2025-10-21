@@ -47,7 +47,7 @@
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Open and close registration | Event |
+| Opening and closing registration | Event |
 | Check if registration is currently open | EventController |
 | Validate that the registration date makes sense before saving | EventEditorActivity |
 
