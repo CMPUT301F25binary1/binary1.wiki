@@ -233,7 +233,7 @@
 |------------------|---------------|
 | Display entrants currently on the waiting list. | ViewMapPopup |
 | Allow viewing map pop-up to locate entrants. | NotificationPopup |
-| Allow sending notifications to entrants promoted from waiting list. |  |
+| Allow sending notifications to entrants promoted from waiting list. |  
 
 ## Notification and Exports
 
