@@ -121,7 +121,7 @@
 | Responsibilities | Collaborators |
 |------------------|---------------|
 | Let the organizers start the draw and preview selected entrants | LotteryEngine |
-| Show a list of selected entrants and allow redraw if needed | LotteryEngine, AuditLog |
+| Showing a list of selected entrants and allow redraw if needed | LotteryEngine, AuditLog |
 | Confirm issuance of invitations and trigger notifications | Invitation, NotificationController |
 
 
