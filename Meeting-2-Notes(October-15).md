@@ -1,7 +1,7 @@
 # Attendance
 - [x] Peter
 - [x] Aaryan
-- [x] Samia
+- [ ] Samia
 - [x] Shivanshi
 - [x] Ayan
 - [x] Armaan
