@@ -272,25 +272,9 @@
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
+| Confirm successful download of final entrants list. | FinalEntrantList |
+| Display success message and navigation options. |
 
-## Notification and Exports
-
-### NotificationService
-
-| Responsibilities | Collaborators |
-|------------------|---------------|
-| Send messages when entrants are selected/not selected, invited, confirmed, or when events update | Event |
-| Consider all users’ preferences for notifications | User |
-| Keep a record of all notifications sent | AuditLog |
-| De-duplicate sends and provide rate limiting | NotificationController |
-
-### CSVExporter
-
-| Responsibilities | Collaborators |
-|------------------|---------------|
-| Export the final attendee list for an event in CSV format | Event |
-| Include all relevant details of the event and confirmed entrants | EventRepository |
-| Provide a shareable file link for organizers | OrganizerDashboard |
 
 
 ## Admin Management
