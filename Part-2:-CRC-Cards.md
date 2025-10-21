@@ -138,8 +138,8 @@
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Generate a unique QR code for each event | Event |
-| Decode the scanned QR code and validate integrity | QRScannerActivity |
+| Generating a unique QR code for each event | Event |
+| Decoding the scanned QR code and validate integrity | QRScannerActivity |
 
 ### ImageStorage
 
