@@ -114,7 +114,7 @@
 |------------------|---------------|
 | Represent an invitation sent to a selected entrant and track its lifecycle | Event, User |
 | Move accepted entrants to the confirmed attendee list; release slots on decline/expiry | WaitingList, EventRepository |
-| Trigger the appropriate notifications at each state change | NotificationService |
+| Triggering the appropriate notifications at each state change | NotificationService |
 
 ### LotteryDrawActivity
 
