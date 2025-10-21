@@ -168,19 +168,13 @@
 | Provide navigation to “Create New Event”, “Current Events”, and “Lottery”.| CurrentEvents |
 | Central hub for managing organizer actions. | SamplingAndReplacement |
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Responsibilities | Collaborators
--- | --
-Capture event details such as name, description, time, and registration dates. | OrganizerDashboard
-Enable or disable participant replacement options. | SetLimitPopup
-Trigger event creation and validation. | CurrentEvents
-Open the “Set Limit” pop-up if participant limit is specified. |  
+### CreateNewEvent
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Responsibilities | Collaborators |
+|------------------|---------------|
+| Capture event details such as name, description, time, and registration dates. | OrganizerDashboard |
+| Enable or disable participant replacement options. | SetLimitPopup|
+| Trigger event creation and validation. | CurrentEvents |
 
 ### NotificationController
 
