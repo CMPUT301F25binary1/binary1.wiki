@@ -104,7 +104,7 @@
 | Responsibilities | Collaborators |
 |------------------|---------------|
 | Randomly select a specific number of entrants from the waiting list | WaitingList |
-| Create invitations for selected entrants | Invitation |
+| Creating invitations for selected entrants | Invitation |
 | Save a record of the random draw for fairness | AuditLog |
 | Provide rollback or redraw capability if permitted | LotteryDrawActivity |
 
