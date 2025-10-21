@@ -153,7 +153,7 @@
 
 | Responsibilities | Collaborators |
 |------------------|---------------|
-| Record the location from which a user joins the waiting list | WaitingList |
+| Recording the location from which a user joins the waiting list | WaitingList |
 | Check whether an entrant meets the event’s location rules | Event |
 | Provide map markers/tiles for organizer view | WaitingListController |
 
