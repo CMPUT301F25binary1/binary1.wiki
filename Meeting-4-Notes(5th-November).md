@@ -14,4 +14,4 @@
 
 -Armaan, Vinesh and Aaryan will be working on backend user stories. Aaryan and Armaan on organizer user stories and Vinesh on entrant user stories. 
 
-- Peter and Samia will be working on front end. 
+-Peter and Samia will be working on front end. 
