@@ -4,7 +4,7 @@
 ![Entrant Screen Description](https://github.com/user-attachments/assets/ec7ef7cc-4418-4cae-8580-4e14a3355c97)
 
 ## Organizer
-![Organizer Screen Description](https://github.com/user-attachments/assets/f1b1a6bd-82b2-4836-a91f-06d35dc302ec)
+![Organizer Screen Description](https://github.com/user-attachments/assets/c49eea24-2254-4fd8-b062-0bd69322a3a3)
 
 ## Admin
 ![Admin Screen Descriptions](https://github.com/user-attachments/assets/d49e615f-17cd-4db2-b155-a6ea3535bda2)
@@ -15,7 +15,7 @@
 ![Material 3 Design Kit (Community)](https://github.com/user-attachments/assets/7cbd4697-8cb4-4918-9954-d5ad6d9d0d73)
 
 ## Organizer
-![Organizer Use Case Flows](https://github.com/user-attachments/assets/168c85e9-9d2c-49d3-b532-5dcd2d832dec)
+![Organizer Use Case Flows](https://github.com/user-attachments/assets/144b678a-2cd1-4b0a-9f34-7aa96625fa9f)
 
 
 ## Admin
