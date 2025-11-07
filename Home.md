@@ -24,3 +24,5 @@ For this project, we aim to build a community event planner with an admin respon
 * [CRC Cards](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Part-2:-CRC-Cards)
 * [UI Mockup/Storyboard](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Part-2:-Storyboard)
 
+## Project Part 3
+* [UML Diagram](https://github.com/CMPUT301F25binary1/binary1/wiki/UML-diagram)
