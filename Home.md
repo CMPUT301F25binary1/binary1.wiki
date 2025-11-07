@@ -16,6 +16,7 @@ For this project, we aim to build a community event planner with an admin respon
 | smakkar  | Shivanshi0705|
 
 # Work Distribution
+* [Part 2](http://github.com/CMPUT301F25binary1/binary1/wiki/Part-2)
 * [Part 3](https://github.com/CMPUT301F25binary1/binary1/wiki/Part-3)
 
 # Meeting Notes
