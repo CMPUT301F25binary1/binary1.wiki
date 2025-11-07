@@ -3,5 +3,5 @@
 - Aaryan: Worked on the organizer user stories
 - Peter: Worked on the front end and UI.
 - Samia: Worked on the front end and UI.
-- Ayan: Worked on the test cases, wiki and the UML diagram. Updated CRC based on the feedback of the TA.
+- Ayan: Worked on the test cases and the UML diagram. Updated CRC based on the feedback of the TA.
 - Vinesh: Worked on the entrant user stories. 
