@@ -330,7 +330,7 @@
 | Handle reading and writing of all data; provide references and offline cache hints | EventRepository |
 | Surface errors, retries, and network state to repositories/services | EventRepository, UserRepository |
 
-
+### FavouriteEvents
 Responsibilities | Collaborators
 -- | --
 Keep track of events marked as favorites by the user | User
@@ -339,4 +339,30 @@ Persist favorites in Firebase or local cache | EventRepository
 Expose favorite status to EventListActivity and EventDetailActivity | EventListActivity, EventDetailActivity
 Provide queries like “get all favorite events” for discovery | EventController
 
-</body></html>
+### History
+
+Responsibilities | Collaborators
+-- | --
+Maintain records of user’s past participation: joined, selected, confirmed, cancelled | User
+Record timestamps and event references for each history entry | EventRepository
+Provide historical summaries to ProfileActivity | ProfileActivity
+Allow filtering by status or date for analytics or display | EventController
+Sync updates when events or user data change | UserRepository
+
+### NotificationService
+Responsibilities | Collaborators
+-- | --
+Send and manage notifications (email, push, in-app) for users and organizers | NotificationController
+Handle templates for invitation, confirmation, cancellation, and system alerts | Invitation, LotteryEngine
+Manage subscription preferences (on/off toggles, categories) | UserController
+Record sent notifications for auditing | AuditLog
+Retry or queue notifications when network is unavailable | FirebaseConnector
+
+### NotificationController
+Responsibilities | Collaborators
+-- | --
+Interface between UI actions and NotificationService | NotificationService
+Validate recipient roles and notification type before sending | UserRepository
+Trigger appropriate notification flows from organizer actions | ViewChosenEntrants, ViewWaitingEntrants, LotteryDrawActivity
+Display status (success/failure) popups to user or organizer | NotificationPopup
+Report notification activity to AuditLog for traceability | AuditLog
