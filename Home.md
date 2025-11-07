@@ -15,6 +15,15 @@ For this project, we aim to build a community event planner with an admin respon
 | amuku    | AaryanMk7|
 | smakkar  | Shivanshi0705|
 
+# Work Distribution
+- Shivanshi:
+- Armaan:
+- Aaryan:
+- Peter:
+- Samia:
+- Ayan: 
+- Vinesh:
+
 # Meeting Notes
 * [Meeting 1 Notes](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Meeting-1-Notes-(October-13))
 * [Meeting 2 Notes](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Meeting-2-Notes(October-15))
