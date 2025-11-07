@@ -330,3 +330,13 @@
 | Handle reading and writing of all data; provide references and offline cache hints | EventRepository |
 | Surface errors, retries, and network state to repositories/services | EventRepository, UserRepository |
 
+
+Responsibilities | Collaborators
+-- | --
+Keep track of events marked as favorites by the user | User
+Add or remove events from the favorite list | EventController
+Persist favorites in Firebase or local cache | EventRepository
+Expose favorite status to EventListActivity and EventDetailActivity | EventListActivity, EventDetailActivity
+Provide queries like “get all favorite events” for discovery | EventController
+
+</body></html>
