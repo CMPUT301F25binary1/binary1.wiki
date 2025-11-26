@@ -13,7 +13,7 @@
 # Story Board Use Case Flows
 
 ## Entrants / User
-<img width="4828" height="2000" alt="Binary1 - Entrant Storyboard" src="https://github.com/user-attachments/assets/bb2821fb-bdf3-40b6-9352-1c72e9834809" />
+<img width="4828" height="900" alt="Binary1 - Entrant Storyboard" src="https://github.com/user-attachments/assets/bb2821fb-bdf3-40b6-9352-1c72e9834809" />
 
 
 ## Organizer
