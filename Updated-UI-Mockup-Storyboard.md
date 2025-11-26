@@ -1,7 +1,7 @@
 # Story Board Screen Descriptions
 
 ## Entrants / User
-<img width="3521" height="1200" alt="Binary1 UI Mockup (1)" src="https://github.com/user-attachments/assets/3b865df7-9628-4bc2-a129-c43f7316b00f" />
+<img width="3521" height="1000" alt="Binary1 UI Mockup (1)" src="https://github.com/user-attachments/assets/3b865df7-9628-4bc2-a129-c43f7316b00f" />
 
 
 ## Organizer
