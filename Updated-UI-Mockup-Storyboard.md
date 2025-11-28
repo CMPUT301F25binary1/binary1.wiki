@@ -7,6 +7,8 @@
 ![Organizer Screen Description](https://github.com/user-attachments/assets/f1b1a6bd-82b2-4836-a91f-06d35dc302ec)
 
 ## Admin
+![Admin Screen Description](https://github.com/user-attachments/assets/1144f1fb-4475-4ba9-97f1-f99c3654b944)
+
 
 
 # Story Board Use Case Flows
@@ -18,5 +20,7 @@
 ![Organizer Use Case Flows](https://github.com/user-attachments/assets/168c85e9-9d2c-49d3-b532-5dcd2d832dec)
 
 ## Admin
+![Admin Use Case Flows](https://github.com/user-attachments/assets/0b901165-982d-48c0-820f-26e95f67fda8)
+
 
 
