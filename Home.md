@@ -24,7 +24,7 @@ For this project, we aim to build a community event planner with an admin respon
 * [Meeting 2 Notes](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Meeting-2-Notes(October-15))
 * [Meeting 3 Notes](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Meeting-3-Notes(October-27))
 * [Meeting 4 Notes](https://github.com/CMPUT301F25binary1/binary1/wiki/Meeting-4-Notes(5th-November))
-* [Meeting 5 Notes](https://github.com/CMPUT301F25binary1/binary1/wiki/Meeting-5-Notes))
+* [Meeting 5 Notes](https://github.com/CMPUT301F25binary1/binary1/wiki/Meeting-5-Notes)
 # Deliverables for Project Parts
 ## Project Part 2
 * [CRC Cards](https://github.com/VineshRaghvani/CMPUT301F25binary1/wiki/Part-2:-CRC-Cards)
