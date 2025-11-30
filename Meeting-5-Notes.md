@@ -5,7 +5,7 @@
 - [x] Shivanshi
 - [x] Ayan
 - [x] Armaan
-- [] Vinesh 
+- [x] Vinesh 
 
 
 # Updates
