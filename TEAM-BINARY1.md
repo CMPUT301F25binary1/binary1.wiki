@@ -37,3 +37,4 @@ For this project, we aim to build a community event planner with an admin respon
 
 ## Project Part 4
 * [UML Diagram](https://github.com/CMPUT301F25binary1/binary1/wiki/UML-diagram)
+* [Final UI Mockup/Storyboard](https://github.com/CMPUT301F25binary1/binary1/wiki/Final-UI-Mockup-Storyboard)
